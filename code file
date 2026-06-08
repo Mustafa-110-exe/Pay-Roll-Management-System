@@ -1,0 +1,121 @@
+#include <iostream>
+using namespace std;
+
+// Abstract Class (Abstraction)
+class Person {
+protected:
+    string name;
+
+public:
+    virtual void display() = 0; // Pure Virtual Function
+};
+
+// Derived Class (Inheritance)
+class Employee : public Person {
+    string role;
+    double rate;
+    int hours;
+
+public:
+    Employee() {
+        name = "";
+        role = "";
+        rate = 0;
+        hours = 0;
+    }
+
+    void input() {
+        cin.ignore();
+
+        cout << "Name: ";
+        getline(cin, name);
+
+        cout << "Role: ";
+        getline(cin, role);
+
+        cout << "Hourly Rate: ";
+        cin >> rate;
+
+        cout << "Hours Worked: ";
+        cin >> hours;
+    }
+
+    double salary() {
+        return rate * hours;
+    }
+
+    // Polymorphism
+    void display() override {
+        cout << "\nName: " << name;
+        cout << "\nRole: " << role;
+        cout << "\nSalary: " << salary() << endl;
+    }
+
+    string getName() {
+        return name;
+    }
+};
+
+class PayrollSystem {
+    Employee emp[5];
+    int count = 0;
+
+public:
+    void addEmployee() {
+        if(count < 5) {
+            emp[count].input();
+            count++;
+        }
+    }
+
+    void showEmployees() {
+        for(int i = 0; i < count; i++)
+            emp[i].display();
+    }
+
+    void searchEmployee() {
+        string n;
+
+        cin.ignore();
+        cout << "Enter Name: ";
+        getline(cin, n);
+
+        for(int i = 0; i < count; i++) {
+            if(emp[i].getName() == n) {
+                emp[i].display();
+                return;
+            }
+        }
+
+        cout << "Employee Not Found!\n";
+    }
+};
+
+int main() {
+    PayrollSystem p;
+    int ch;
+
+    cout << "=============================\n";
+    cout << " PAYROLL MANAGEMENT SYSTEM\n";
+    cout << "=============================\n";
+
+    do {
+        cout << "\n1. Add Employee";
+        cout << "\n2. Show Employees";
+        cout << "\n3. Search Employee";
+        cout << "\n4. Exit";
+        cout << "\nChoice: ";
+        cin >> ch;
+
+        switch(ch) {
+            case 1: p.addEmployee(); break;
+            case 2: p.showEmployees(); break;
+            case 3: p.searchEmployee(); break;
+            case 4: cout << "Thank You!\n"; break;
+            default: cout << "Invalid Choice!\n";
+        }
+
+    } while(ch != 4);
+
+    return 0;
+}
